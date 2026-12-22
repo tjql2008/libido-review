@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="知跃">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#275845"/>
+      <stop offset="1" stop-color="#163A30"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="62%">
+      <stop offset="0" stop-color="#F6F1E6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#F6F1E6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="128" fill="url(#glow)"/>
+  <circle cx="402" cy="96" r="170" fill="#F6F1E6" opacity=".05"/>
+  <circle cx="84" cy="454" r="196" fill="#F26B4E" opacity=".07"/>
+  <g transform="translate(0 6)">
+    <path d="M156 322c42-9 74-24 100-45 26 21 58 36 100 45" fill="none" stroke="#F6F1E6" stroke-width="23" stroke-linecap="round"/>
+    <path d="M256 278V166M256 166l-38 38M256 166l38 38" fill="none" stroke="#F26B4E" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="360" cy="172" r="24" fill="#F6F1E6"/>
+  </g>
+</svg>
