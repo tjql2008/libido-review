@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="力比多复习题 · 每天 10 分钟，把《计算机与人工智能基础》400 道题练成自己的 AI 通识底盘。">
+  <meta name="theme-color" content="#1D473A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="力比多复习题">
+  <title>力比多复习题 · 今天，练一点 AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#/home" aria-label="力比多复习题 · 回到今日">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <rect width="44" height="44" rx="13" fill="#1D473A"/>
+            <path d="M11 29.5c4.6-1 8.1-2.6 11-4.9 2.9 2.3 6.4 3.9 11 4.9" fill="none" stroke="#F6F1E6" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 25V11m0 0-4.2 4.2M22 11l4.2 4.2" fill="none" stroke="#F26B4E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32.5" cy="12.5" r="2.6" fill="#F6F1E6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">力比多复习题</span>
+          <span class="brand-sub">AI 通识 · 每日一练</span>
+        </span>
+      </a>
+
+      <p class="side-label">学习</p>
+      <nav class="side-nav" aria-label="页面">
+        <a class="nav-link" href="#/home" data-nav="home">
+          <span class="nav-icon" data-icon="home" aria-hidden="true"></span><span>今日</span>
+        </a>
+        <a class="nav-link" href="#/practice" data-nav="practice">
+          <span class="nav-icon" data-icon="layers" aria-hidden="true"></span><span>练习</span>
+        </a>
+        <a class="nav-link" href="#/review" data-nav="review">
+          <span class="nav-icon" data-icon="refresh" aria-hidden="true"></span><span>复习</span>
+          <span class="nav-badge" id="sideDueBadge" hidden>0</span>
+        </a>
+        <a class="nav-link" href="#/bank" data-nav="bank">
+          <span class="nav-icon" data-icon="book" aria-hidden="true"></span><span>题库</span>
+        </a>
+        <a class="nav-link" href="#/data" data-nav="data">
+          <span class="nav-icon" data-icon="chart" aria-hidden="true"></span><span>数据</span>
+        </a>
+      </nav>
+
+      <div class="side-goal" id="sideGoalCard">
+        <div class="side-goal-head">
+          <span>今日目标</span>
+          <button class="text-btn" type="button" data-action="goal-open">调整</button>
+        </div>
+        <div class="side-goal-num"><strong id="sideGoalDone">0</strong><span>/ <span id="sideGoalTotal">20</span> 题</span></div>
+        <div class="progress-track slim"><span class="progress-fill" id="sideGoalBar" style="width:0%"></span></div>
+        <p class="side-goal-note" id="sideGoalNote">每天一点，记得更牢。</p>
+      </div>
+
+      <div class="side-foot">
+        <p class="local-note"><span class="local-dot" aria-hidden="true"></span>进度已保存在本机</p>
+        <p class="side-version">力比多复习题 1.0 · 400 题</p>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="mobile-top">
+        <a class="brand brand-mobile" href="#/home" aria-label="力比多复习题 · 回到今日">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" role="img">
+              <rect width="44" height="44" rx="13" fill="#1D473A"/>
+              <path d="M11 29.5c4.6-1 8.1-2.6 11-4.9 2.9 2.3 6.4 3.9 11 4.9" fill="none" stroke="#F6F1E6" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M22 25V11m0 0-4.2 4.2M22 11l4.2 4.2" fill="none" stroke="#F26B4E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32.5" cy="12.5" r="2.6" fill="#F6F1E6"/>
+            </svg>
+          </span>
+          <span class="brand-name">力比多复习题</span>
+        </a>
+        <div class="mobile-top-actions">
+          <a class="streak-chip" href="#/data" aria-label="查看学习数据">
+            <span data-icon="flame" aria-hidden="true"></span><span id="mobileStreak">0 天</span>
+          </a>
+          <a class="icon-btn" href="#/data" aria-label="学习数据">
+            <span data-icon="settings" aria-hidden="true"></span>
+          </a>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <div class="boot-loading" aria-live="polite">
+          <span class="boot-mark">力比多复习题</span>
+          <p>正在翻开今天的题册…</p>
+        </div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="移动端导航">
+      <a class="bottom-link" href="#/home" data-nav="home">
+        <span class="nav-icon" data-icon="home" aria-hidden="true"></span><span>今日</span>
+      </a>
+      <a class="bottom-link" href="#/practice" data-nav="practice">
+        <span class="nav-icon" data-icon="layers" aria-hidden="true"></span><span>练习</span>
+      </a>
+      <a class="bottom-link" href="#/review" data-nav="review">
+        <span class="nav-icon" data-icon="refresh" aria-hidden="true"></span><span>复习</span>
+        <span class="nav-badge" id="bottomDueBadge" hidden>0</span>
+      </a>
+      <a class="bottom-link" href="#/bank" data-nav="bank">
+        <span class="nav-icon" data-icon="book" aria-hidden="true"></span><span>题库</span>
+      </a>
+      <a class="bottom-link" href="#/data" data-nav="data">
+        <span class="nav-icon" data-icon="chart" aria-hidden="true"></span><span>数据</span>
+      </a>
+    </nav>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <noscript>
+    <div class="noscript">力比多复习题需要启用 JavaScript 才能运行。请启用后重新打开页面。</div>
+  </noscript>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "id": "./",
+  "name": "力比多复习题 · AI 通识每日一练",
+  "short_name": "力比多复习题",
+  "description": "每天练一点 AI：400 道 AI 通识选择题、即时讲解、错题本与记忆复习。全部进度保存在本机。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#F3EFE6",
+  "theme_color": "#1D473A",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "今日一练",
+      "short_name": "一练",
+      "description": "打开练习页，开始今天的一组题",
+      "url": "./index.html#/practice",
+      "icons": [
+        { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }
+      ]
+    },
+    {
+      "name": "错题本",
+      "short_name": "复习",
+      "description": "回看到期错题与未掌握错题",
+      "url": "./index.html#/review",
+      "icons": [
+        { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }
+      ]
+    }
+  ]
+}
