@@ -1,5 +1,5 @@
-/* 力比多复习题 · Service Worker — 离线缓存与安装支持 */
-var CACHE_NAME = 'zhiyue-v4';
+/* AI 题斩 · Service Worker — 离线缓存与安装支持 */
+var CACHE_NAME = 'ai-tizhan-v2';
 var CORE_ASSETS = [
   './',
   './index.html',

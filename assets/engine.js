@@ -1,7 +1,7 @@
 /*!
- * 力比多复习题 · 学习引擎
- * 纯函数实现：题库计划、错题记忆、统计与数据校验。
- * 浏览器中挂载 window.ZhiyueEngine；Node 中可 require 用于自动化测试。
+ * AI 题斩 · 学习引擎
+ * 题库计划、错题记忆、打卡统计，还有数据校验。
+ * 浏览器里挂在 window.ZhiyueEngine；Node 里可以 require 跑测试。
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -86,7 +86,8 @@
       progress: {},
       daily: {},
       sessions: [],
-      activeSession: null
+      activeSession: null,
+      checkins: []
     };
   }
 
@@ -205,6 +206,17 @@
     if (raw.activeSession) {
       var active = normalizeSession(raw.activeSession, true);
       if (active) state.activeSession = active;
+    }
+
+    if (Array.isArray(raw.checkins)) {
+      var seenDay = {};
+      raw.checkins.forEach(function (key) {
+        if (typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key) && !seenDay[key]) {
+          seenDay[key] = true;
+          state.checkins.push(key);
+        }
+      });
+      state.checkins.sort();
     }
 
     return state;
@@ -712,7 +724,7 @@
     } else if (mode === 'module') {
       var m = MODULE_MAP[options.module];
       ids = buildModuleQueue(state, questions, options.module, count == null ? 15 : count);
-      title = (m ? m.name : '章节') + ' · 专项练习';
+      title = (m ? m.name : '章节') + ' 专项练习';
       meta.module = options.module;
     } else if (mode === 'filtered') {
       ids = buildFilteredQueue(options.ids, questions, count == null ? undefined : count, 'filtered:' + t.getTime() + Math.random());
@@ -783,6 +795,52 @@
 
   function getDailyGoalOptions() { return DAILY_GOALS.slice(); }
 
+  function markCheckin(state, date) {
+    var key = dateKey(date || new Date());
+    if (!Array.isArray(state.checkins)) state.checkins = [];
+    if (state.checkins.indexOf(key) !== -1) return { added: false, date: key };
+    state.checkins.push(key);
+    state.checkins.sort();
+    return { added: true, date: key };
+  }
+
+  function isCheckedIn(state, date) {
+    var key = dateKey(date || new Date());
+    return !!(state && Array.isArray(state.checkins) && state.checkins.indexOf(key) !== -1);
+  }
+
+  function getCheckinStats(state, now) {
+    var today = startOfDay(now || new Date());
+    var days = Array.isArray(state && state.checkins) ? state.checkins.slice().sort() : [];
+    var has = {};
+    days.forEach(function (k) { has[k] = true; });
+    var total = days.length;
+    var best = 0, run = 0, prev = null;
+    days.forEach(function (k) {
+      var d = new Date(k + 'T00:00:00');
+      if (isNaN(d.getTime())) return;
+      if (prev && dayDiff(prev, d) === 1) run += 1;
+      else run = 1;
+      if (run > best) best = run;
+      prev = d;
+    });
+    var cursor = today;
+    if (!has[dateKey(cursor)]) cursor = addDays(cursor, -1);
+    var current = 0;
+    while (has[dateKey(cursor)]) {
+      current += 1;
+      cursor = addDays(cursor, -1);
+    }
+    return {
+      today: dateKey(today),
+      checkedToday: !!has[dateKey(today)],
+      current: current,
+      best: best,
+      total: total,
+      dates: days
+    };
+  }
+
   return {
     STORAGE_KEY: STORAGE_KEY,
     APP_VERSION: APP_VERSION,
@@ -823,6 +881,10 @@
     createSession: createSession,
     summarizeSession: summarizeSession,
     formatDuration: formatDuration,
+
+    markCheckin: markCheckin,
+    isCheckedIn: isCheckedIn,
+    getCheckinStats: getCheckinStats,
 
     dateKey: dateKey,
     startOfDay: startOfDay,
