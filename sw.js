@@ -1,5 +1,5 @@
-/* 利比多题目斩 · Service Worker — 离线缓存与安装支持 */
-var CACHE_NAME = 'ai-tizhan-v3';
+﻿/* 利比多题目斩 · Service Worker — 离线缓存与安装支持 */
+var CACHE_NAME = 'ai-tizhan-v4';
 var CORE_ASSETS = [
   './',
   './index.html',

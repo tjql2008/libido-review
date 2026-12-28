@@ -15,12 +15,10 @@
   var LETTERS = ['A', 'B', 'C', 'D'];
   var BRAND = '利比多题目斩';
   var STORAGE_KEY = (E && E.STORAGE_KEY) || 'zhiyue.state.v1';
-  var APP_VERSION = '4.0.0';
+  var APP_VERSION = '4.0.1';
   var RING_C = 276.46;
   var RESULT_RING_C = 389.56;
   var toastTimer = null;
-  var swipeClickGuardUntil = 0;
-  var swipeDrag = null;
 
   function loadState() {
     try {
@@ -393,14 +391,11 @@
     var st = E.getStatus(state, q);
     var m = moduleOf(q);
     return '<div class="q-row" data-row-id="' + esc(q.id) + '">' +
-      '<div class="swipe-actions"><button type="button" class="swipe-act" data-action="practice-one" data-id="' + esc(q.id) + '" aria-label="只练这道题" tabindex="-1">' + svg('play') + '<span>练这题</span></button></div>' +
-      '<div class="swipe-front">' +
-        '<button type="button" class="q-row-main" data-action="open-detail" data-id="' + esc(q.id) + '">' +
-          '<span class="q-row-meta"><span class="module-pill">' + esc(m.short || m.name) + '</span>' + (extra || '') + '<span class="q-row-id">第 ' + esc(q.number || '') + ' 题</span></span>' +
-          '<span class="q-row-stem">' + esc(q.stem) + '</span>' +
-        '</button>' +
-        '<button type="button" class="star-btn' + (st.favorite ? ' active' : '') + '" data-action="toggle-fav" data-id="' + esc(q.id) + '" aria-pressed="' + st.favorite + '" aria-label="' + (st.favorite ? '取消收藏' : '收藏') + '">' + svg(st.favorite ? 'star-filled' : 'star') + '</button>' +
-      '</div>' +
+      '<button type="button" class="q-row-main" data-action="open-detail" data-id="' + esc(q.id) + '">' +
+        '<span class="q-row-meta"><span class="module-pill">' + esc(m.short || m.name) + '</span>' + (extra || '') + '<span class="q-row-id">第 ' + esc(q.number || '') + ' 题</span></span>' +
+        '<span class="q-row-stem">' + esc(q.stem) + '</span>' +
+      '</button>' +
+      '<button type="button" class="star-btn' + (st.favorite ? ' active' : '') + '" data-action="toggle-fav" data-id="' + esc(q.id) + '" aria-pressed="' + st.favorite + '" aria-label="' + (st.favorite ? '取消收藏' : '收藏') + '">' + svg(st.favorite ? 'star-filled' : 'star') + '</button>' +
     '</div>';
   }
   function reviewListHtml(ids, tab) {
@@ -418,7 +413,7 @@
     }).join('');
     var more = ids.length > 60 ? '<p class="about-line">先列前 60 道，还剩 ' + (ids.length - 60) + ' 道没列出来</p>' : '';
     return '<div class="section-head"><h2 class="section-title">这些题</h2><span class="section-link" style="color:var(--text-2)">共 ' + ids.length + ' 道</span></div>' +
-      '<p class="list-hint">左滑一道题，只练它。</p>' +
+      '<p class="list-hint">点开一道题，看解析、收藏，或者只练它。</p>' +
       '<section class="q-list card">' + rows + '</section>' + more;
   }
   function renderReview() {
@@ -494,7 +489,7 @@
     if (!res.length) {
       return '<section class="card"><div class="empty"><span class="empty-icon" data-icon="search"></span><p class="empty-title">没找到这样的题</p><p class="empty-sub">换个词，或者把筛选清掉再试试。</p></div></section>';
     }
-    return '<p class="list-hint">左滑一道题，只练它。</p>' +
+    return '<p class="list-hint">点开一道题，看解析、收藏，或者只练它。</p>' +
       '<div class="q-list card">' + res.slice(0, 60).map(function (q) { return qRow(q); }).join('') + '</div>' +
       (res.length > 60 ? '<p class="about-line">先列前 60 道，筛得再细点就能都看到了</p>' : '');
   }
@@ -818,7 +813,7 @@
         (isRight ? '' : '<p class="answer-line">正确答案是 <b>' + esc(rightText) + '</b>，你选的是 ' + esc(myText) + '</p>') +
         '<div class="explain-box"><p class="explain-label"><span data-icon="lightbulb"></span>为什么</p><p class="explain-text">' + esc(q.explanation || '这道题还没写解析。') + '</p></div>' +
         (q.tip ? '<div class="tip-box"><span data-icon="sparkles"></span><span><strong>记一句</strong>' + esc(q.tip) + '</span></div>' : '') +
-        '<div class="feedback-actions"><p class="swipe-hint" aria-hidden="true">' + svg('chevron-up') + '<span>' + (last ? '上滑看结果' : '上滑也能翻页') + '</span></p><button type="button" class="btn btn-primary feedback-next" data-action="next-question">' + (last ? '看看结果' : '下一题') + '</button></div>' +
+        '<div class="feedback-actions"><button type="button" class="btn btn-primary feedback-next" data-action="next-question">' + (last ? '看看结果' : '下一题') + '</button></div>' +
       '</section>';
     }
     return '<div class="quiz-page">' +
@@ -900,7 +895,7 @@
   /* ---------- 弹层 ---------- */
 
   function sheetHead(title, sub, closable) {
-    return '<div class="sheet-handle"></div><div class="sheet-head"><div><h2 class="sheet-title" id="sheetTitle">' + title + '</h2>' + (sub ? '<p class="sheet-sub">' + esc(sub) + '</p>' : '') + '</div>' +
+    return '<div class="sheet-head"><div><h2 class="sheet-title" id="sheetTitle">' + title + '</h2>' + (sub ? '<p class="sheet-sub">' + esc(sub) + '</p>' : '') + '</div>' +
       (closable ? '<button type="button" class="sheet-close" data-action="close-sheet" aria-label="关掉">' + svg('x') + '</button>' : '') + '</div>';
   }
   function sheetInner() {
@@ -936,7 +931,7 @@
           (q.tip ? '<div class="tip-box"><span data-icon="sparkles"></span><span><strong>记一句</strong>' + esc(q.tip) + '</span></div>' : '') +
           '<div class="detail-actions">' +
             '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-fav" data-id="' + esc(q.id) + '">' + svg(st.favorite ? 'star-filled' : 'star') + (st.favorite ? '已收藏' : '收藏这道') + '</button>' +
-            '<button type="button" class="btn btn-primary btn-sm" data-action="close-sheet">知道了</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="practice-one" data-id="' + esc(q.id) + '">练这道题</button>' +
           '</div>' +
         '</div>';
     }
@@ -958,15 +953,13 @@
         '<div class="sheet-actions"><button type="button" class="btn btn-primary" data-action="close-sheet">知道了</button></div>';
     }
     if (sh.type === 'reset') {
-      return '<div class="sheet-handle"></div>' +
-        '<span class="confirm-icon danger" data-icon="trash"></span>' +
+      return '<span class="confirm-icon danger" data-icon="trash"></span>' +
         '<p class="confirm-title">清空全部学习进度？</p>' +
         '<p class="confirm-body">做题记录、错题本、收藏、打卡和没做完的那组都会被清掉，<b>找不回来</b>。想保留的话，点先不删，去导出进度。</p>' +
         '<div class="sheet-actions stack"><button type="button" class="btn btn-ghost" data-action="close-sheet">先不删</button><button type="button" class="btn btn-danger" data-action="reset-do">清空</button></div>';
     }
     if (sh.type === 'import') {
-      return '<div class="sheet-handle"></div>' +
-        '<span class="confirm-icon" data-icon="upload"></span>' +
+      return '<span class="confirm-icon" data-icon="upload"></span>' +
         '<p class="confirm-title">导入会盖掉现在的进度</p>' +
         '<p class="confirm-body">现在这份会换成文件里的那份。要保险的话，先取消，导出备份一下再回来。</p>' +
         '<div class="sheet-actions stack"><button type="button" class="btn btn-ghost" data-action="close-sheet">先不导</button><button type="button" class="btn btn-primary" data-action="choose-import-file">选文件</button></div>';
@@ -974,8 +967,7 @@
     if (sh.type === 'exit') {
       var s = state.activeSession;
       var left = s ? remainingOf(s) : 0;
-      return '<div class="sheet-handle"></div>' +
-        '<span class="confirm-icon" data-icon="lightbulb"></span>' +
+      return '<span class="confirm-icon" data-icon="lightbulb"></span>' +
         '<p class="confirm-title">先到这儿？</p>' +
         '<p class="confirm-body">做过的题都记下了。这组还剩 <b>' + left + '</b> 道，下次能接着做。</p>' +
         '<div class="sheet-actions stack">' +
@@ -987,8 +979,7 @@
     if (sh.type === 'replace') {
       var ps = state.activeSession;
       var pl = ps ? remainingOf(ps) : 0;
-      return '<div class="sheet-handle"></div>' +
-        '<span class="confirm-icon" data-icon="refresh"></span>' +
+      return '<span class="confirm-icon" data-icon="refresh"></span>' +
         '<p class="confirm-title">还有一组没做完</p>' +
         '<p class="confirm-body">上次那组还剩 <b>' + pl + '</b> 道，做过的都记着。要接着做，还是开新的一组？</p>' +
         '<div class="sheet-actions stack">' +
@@ -1353,167 +1344,10 @@
     }
   }
 
-  function closeSwipeRows(except) {
-    var rows = document.querySelectorAll('.q-row.open');
-    for (var i = 0; i < rows.length; i++) {
-      if (rows[i] !== except) rows[i].classList.remove('open');
-    }
-  }
-
-  function bindGestures() {
-    document.addEventListener('pointerdown', function (ev) {
-      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-      var t = ev.target;
-      if (!t || !t.closest) return;
-
-      var head = t.closest('.sheet-handle, .sheet-head');
-      if (head && ui.sheet && !t.closest('button, a, input, select, textarea, label')) {
-        var sheet = document.querySelector('#overlay-root .sheet');
-        var backdrop = document.querySelector('#overlay-root .sheet-backdrop');
-        if (!sheet || !backdrop) return;
-        sheet.classList.add('dragging');
-        backdrop.classList.add('dragging');
-        swipeDrag = { kind: 'sheet', id: ev.pointerId, el: head, sheet: sheet, backdrop: backdrop, startY: ev.clientY, dy: 0, lastY: ev.clientY, lastT: Date.now(), moved: false };
-        try { head.setPointerCapture(ev.pointerId); } catch (e) {}
-        return;
-      }
-
-      var front = t.closest('.q-list .q-row .swipe-front');
-      if (front) {
-        var row = front.parentNode;
-        var act = row.querySelector('.swipe-actions');
-        var w = act ? act.getBoundingClientRect().width : 88;
-        var open = row.classList.contains('open');
-        swipeDrag = { kind: 'row', id: ev.pointerId, row: row, front: front, startX: ev.clientX, startY: ev.clientY, width: w, open: open, base: open ? w : 0, shift: open ? -w : 0, lastX: ev.clientX, lastT: Date.now(), active: false, moved: false };
-        try { front.setPointerCapture(ev.pointerId); } catch (e) {}
-        return;
-      }
-
-      var next = t.closest('.feedback-next');
-      if (next) {
-        swipeDrag = { kind: 'next', id: ev.pointerId, el: next, startY: ev.clientY, dy: 0, lastY: ev.clientY, lastT: Date.now(), moved: false };
-        next.classList.add('dragging');
-        try { next.setPointerCapture(ev.pointerId); } catch (e) {}
-      }
-    });
-
-    document.addEventListener('pointermove', function (ev) {
-      var g = swipeDrag;
-      if (!g || g.id !== ev.pointerId) return;
-      if (g.kind === 'sheet') {
-        var dy = ev.clientY - g.startY;
-        g.dy = dy;
-        if (Math.abs(dy) > 2) g.moved = true;
-        var ty = dy > 0 ? dy : dy * 0.22;
-        g.sheet.style.transform = 'translate3d(0,' + ty + 'px,0)';
-        g.backdrop.style.opacity = String(Math.max(0.2, 1 - Math.max(0, dy) / 460));
-        g.lastY = ev.clientY;
-        g.lastT = Date.now();
-        return;
-      }
-      if (g.kind === 'row') {
-        var dx = ev.clientX - g.startX;
-        var ddy = ev.clientY - g.startY;
-        if (!g.active) {
-          if (Math.abs(dx) < 8 && Math.abs(ddy) < 8) return;
-          if (Math.abs(ddy) > Math.abs(dx)) { swipeDrag = null; return; }
-          g.active = true;
-          g.moved = true;
-          closeSwipeRows(g.row);
-          g.row.classList.add('dragging');
-        }
-        var lo = -Math.min(260, g.row.offsetWidth * 0.72);
-        var shift = Math.max(lo, Math.min(24, -g.base + dx));
-        g.shift = shift;
-        g.front.style.transform = 'translate3d(' + shift + 'px,0,0)';
-        g.lastX = ev.clientX;
-        g.lastT = Date.now();
-        if (ev.cancelable) ev.preventDefault();
-        return;
-      }
-      if (g.kind === 'next') {
-        var ny = ev.clientY - g.startY;
-        if (Math.abs(ny) > 6) g.moved = true;
-        g.dy = ny;
-        var yty = ny < 0 ? Math.max(ny, -72) : Math.min(ny * 0.25, 10);
-        g.el.style.transform = 'translate3d(0,' + yty + 'px,0)';
-        g.lastY = ev.clientY;
-        g.lastT = Date.now();
-      }
-    }, { passive: false });
-
-    function endGesture(ev, cancelled) {
-      var g = swipeDrag;
-      if (!g || g.id !== ev.pointerId) return;
-      swipeDrag = null;
-      var now = Date.now();
-      var dt = Math.max(1, now - g.lastT);
-      if (g.kind === 'sheet') {
-        g.sheet.classList.remove('dragging');
-        g.backdrop.classList.remove('dragging');
-        var vy = (ev.clientY - g.lastY) / dt;
-        g.sheet.style.transform = '';
-        g.backdrop.style.opacity = '';
-        if (!cancelled && (g.dy > 110 || (g.dy > 28 && vy > 0.55))) {
-          g.sheet.classList.add('closing');
-          g.backdrop.classList.add('closing');
-          setTimeout(function () {
-            if (ui.sheet && document.querySelector('#overlay-root .sheet.closing')) closeSheet();
-          }, 170);
-        }
-        return;
-      }
-      if (g.kind === 'row') {
-        if (!g.active) return;
-        g.row.classList.remove('dragging');
-        g.front.style.transform = '';
-        var vx = (ev.clientX - g.lastX) / dt;
-        var shift = g.shift || 0;
-        swipeClickGuardUntil = now + 140;
-        if (cancelled) return;
-        var full = Math.min(200, g.row.offsetWidth * 0.55);
-        if (!g.open && (shift < -full || vx < -1.4)) {
-          g.row.classList.remove('open');
-          var act = g.row.querySelector('.swipe-act');
-          if (act) handleAction('practice-one', act);
-          swipeClickGuardUntil = now + 420;
-          return;
-        }
-        var shouldOpen = g.open ? !(shift > -g.width / 2 || vx > 0.55) : (shift < -g.width / 2 || vx < -0.55);
-        g.row.classList.toggle('open', shouldOpen);
-        return;
-      }
-      if (g.kind === 'next') {
-        g.el.classList.remove('dragging');
-        g.el.style.transform = '';
-        if (cancelled) return;
-        var vy2 = (ev.clientY - g.lastY) / dt;
-        if (g.moved && (g.dy < -38 || vy2 < -0.5)) {
-          swipeClickGuardUntil = now + 380;
-          nextQuestion();
-        }
-      }
-    }
-    document.addEventListener('pointerup', function (ev) { endGesture(ev, false); });
-    document.addEventListener('pointercancel', function (ev) { endGesture(ev, true); });
-  }
-
   function bindEvents() {
     document.addEventListener('click', function (ev) {
       var t = ev.target;
       if (!t || !t.closest) return;
-      if (Date.now() < swipeClickGuardUntil && (t.closest('.q-row') || t.closest('.feedback-next'))) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        return;
-      }
-      var openRow = t.closest('.q-row.open');
-      if (openRow && !t.closest('.swipe-actions')) {
-        closeSwipeRows();
-        ev.preventDefault();
-        ev.stopPropagation();
-        return;
-      }
       var backdrop = t.closest('[data-sheet-backdrop]');
       if (backdrop && t === backdrop) { closeSheet(); return; }
       var anchor = t.closest('a[href^="#/"]');
@@ -1578,7 +1412,6 @@
         if (primary) { ev.preventDefault(); primary.click(); }
       }
     });
-    bindGestures();
   }
 
   function registerSW() {

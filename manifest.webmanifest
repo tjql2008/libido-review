@@ -1,9 +1,9 @@
-{
+﻿{
   "id": "./",
   "name": "利比多题目斩",
   "short_name": "利比多题目斩",
   "description": "400 道 AI 通识选择题。做错的题，第二天再刷一遍。",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./index.html#/home",

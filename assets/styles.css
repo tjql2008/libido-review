@@ -983,60 +983,14 @@ button { touch-action: manipulation; }
 .btn-primary { box-shadow: 0 6px 18px -6px rgba(11, 87, 208, 0.40); }
 .btn-primary:active { box-shadow: 0 2px 8px -4px rgba(11, 87, 208, 0.35); }
 
-/* 题目列表：往左滑露出一颗“练这题” */
-.q-row { position: relative; display: block; overflow: hidden; padding: 0; border-bottom: 0; }
-.swipe-actions {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 88px;
-  display: flex;
-  align-items: stretch;
-  justify-content: flex-end;
-  background: var(--brand-2);
-}
-.swipe-act {
-  width: 88px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 6px 0;
-  color: var(--on-brand);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-.swipe-act [data-icon] { width: 20px; height: 20px; }
-.swipe-act:active { opacity: 0.8; }
-.swipe-front {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 10px 12px 16px;
-  background: var(--card);
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: transform;
-  touch-action: pan-y;
-  border-bottom: 0.5px solid var(--line);
-}
-.q-row:last-child .swipe-front { border-bottom: 0; }
-.q-row.dragging .swipe-front { transition: none; }
-.q-row.open .swipe-front { transform: translateX(-88px); }
+/* 题目列表：点开看解析，点星星收藏。练这题在题目的弹层里，不藏手势里 */
+.q-row { position: relative; display: flex; align-items: center; gap: 6px; padding: 12px 10px 12px 16px; border-bottom: 0.5px solid var(--line); }
+.q-row:last-child { border-bottom: 0; }
 .list-hint { margin: 0 8px -2px; font-size: 0.8125rem; color: var(--text-2); }
 
-/* 答题反馈：手指往上一推就翻页，按钮跟着走 */
-.feedback-actions { display: flex; flex-direction: column-reverse; gap: 8px; }
-.feedback-next { flex: none; min-height: 50px; touch-action: none; }
-.feedback-next.dragging { transition: none; }
-.swipe-hint { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0; font-size: 0.8125rem; color: var(--text-2); }
-.swipe-hint [data-icon] { width: 14px; height: 14px; animation: hint-bob 1.9s ease-in-out infinite; }
-@keyframes hint-bob {
-  0%, 100% { transform: translateY(0); opacity: 0.75; }
-  50% { transform: translateY(-3px); opacity: 1; }
-}
+/* 答题反馈：只有一颗“下一题”，不做滑动手势 */
+.feedback-actions { display: flex; flex-direction: column; gap: 8px; }
+.feedback-next { flex: none; min-height: 50px; }
 
 /* 图表和进度：柱子和格子入场时一个个长出来 */
 .wb-item .wb-fill {
@@ -1059,7 +1013,7 @@ button { touch-action: manipulation; }
 .ring-fill { transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 .ch-bar-fill, .mr-fill, .bar-fill, .quiz-progress-fill { transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-/* 弹层：再透一点玻璃，能捏着往下拖 */
+/* 弹层：再透一点玻璃，点按钮或点外面关掉 */
 .sheet-backdrop { background: rgba(0, 0, 0, 0.36); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .sheet {
   background: var(--sheet-bg);
@@ -1070,22 +1024,17 @@ button { touch-action: manipulation; }
   border-bottom: 0;
   box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--glass-border);
   padding-top: 10px;
-  will-change: transform;
 }
-.sheet.dragging { animation: none; transition: none; }
 .sheet.settled { animation: none; }
 .sheet.closing { animation: sheet-down 0.18s cubic-bezier(0.4, 0, 1, 1) both !important; }
 @keyframes sheet-down {
   to { transform: translateY(105%); opacity: 0.5; }
 }
-.sheet-backdrop.dragging { background-color: transparent; }
 .sheet-backdrop.closing { animation: fade-out 0.18s ease both !important; pointer-events: none; }
 @keyframes fade-out {
   to { opacity: 0; }
 }
-.sheet-handle { cursor: grab; width: 40px; background: var(--line-strong); margin: 0 auto 12px; }
-.sheet-head { cursor: grab; user-select: none; -webkit-user-select: none; }
-.sheet.dragging .sheet-handle, .sheet.dragging .sheet-head { cursor: grabbing; }
+.sheet { padding-top: 22px; }
 @media (min-width: 640px) {
   .sheet-backdrop { align-items: center; padding: 24px; }
   .sheet { border-radius: 28px; border-bottom: 0.5px solid var(--line); max-height: min(88dvh, 760px); }
@@ -1124,7 +1073,7 @@ button { touch-action: manipulation; }
 @media (prefers-contrast: more) {
   .topbar { border-bottom-color: var(--line); }
   .btn-primary { box-shadow: none; }
-  .swipe-front { border-bottom: 0.5px solid var(--line); }
+  .q-row { border-bottom-color: var(--line); }
 }
 
 /* ================================================================
@@ -1221,7 +1170,6 @@ body {
   border-color: var(--glass-border);
   box-shadow: 0 -12px 48px rgba(3, 6, 12, 0.34), inset 0 1px 0 var(--glass-border);
 }
-.sheet-handle { background: var(--line-strong); }
 .sheet-backdrop { background: rgba(3, 6, 12, 0.42); }
 .toast {
   background: var(--toast-bg);
@@ -1232,11 +1180,9 @@ body {
   box-shadow: 0 14px 36px rgba(3, 6, 12, 0.36), inset 0 1px 0 var(--glass-border);
 }
 
-/* 进度、分段、滑出来的按钮：都用同一个蓝 */
+/* 进度和日历：都用同一个蓝 */
 .quiz-progress-fill { background: linear-gradient(90deg, var(--brand-2), var(--brand)); }
 .cal-day.checked { background: var(--brand); color: var(--on-brand); }
-.swipe-actions { background: var(--brand); }
-.swipe-act { color: var(--on-brand); }
 
 @media (prefers-reduced-transparency: reduce) {
   .sidebar { background: var(--bg-elev); }

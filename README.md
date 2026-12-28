@@ -14,6 +14,18 @@
 
 安卓和电脑上的 Chrome / Edge 也可以从应用内的“我的 → 装到手机桌面”安装。
 
+## iPhone 原生安装包（未签名）
+
+`ios/LibidoQuiz/` 是 SwiftUI 外壳工程：WKWebView 装的是同一份单文件页面，导出的 JSON 和打卡图走系统分享面板存到“文件”。
+`.github/workflows/ios.yml` 会用 macOS 机器编出未签名的 IPA，放到 Release（标签 `ios-4.0.0`）和 Actions 产物里。
+
+这个 IPA 没有签名，装之前要用自己的 Apple ID 来签：
+
+1. iPhone 上装 **AltStore**（需要电脑装 AltServer）或电脑上用 **Sideloadly**，把 Release 里的 `.ipa` 拖进去，填自己的 Apple ID 签名后安装；
+2. 或者 Mac 上用 Xcode 打开 `ios/LibidoQuiz`，在 Signing 里选自己的 Team，连上 iPhone 运行。
+
+不想签名的话，按上面“在 iPhone / iPad 上安装”把网页加到主屏幕，一样离线能用。
+
 ## 数据说明
 
 作答、错题本、收藏、目标、打卡、历史都保存在当前浏览器的本地存储中，不会上传服务器。
