@@ -50,7 +50,7 @@ jobs:
           rm -rf Payload out
           mkdir -p Payload out
           cp -R "$APP" Payload/
-          (cd Payload && zip -qry ../out/LibidoQuiz-4.0.0-unsigned.ipa LibidoQuiz.app)
+          zip -qry out/LibidoQuiz-4.0.0-unsigned.ipa Payload
           ls -lh out
 
       - name: Upload artifact
