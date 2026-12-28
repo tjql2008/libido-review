@@ -1,0 +1,75 @@
+name: iOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Generate Xcode project
+        working-directory: ios/LibidoQuiz
+        run: xcodegen generate
+
+      - name: Build unsigned app
+        working-directory: ios/LibidoQuiz
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project LibidoQuiz.xcodeproj \
+            -scheme LibidoQuiz \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 80
+
+      - name: Package IPA
+        working-directory: ios/LibidoQuiz
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+          test -n "$APP"
+          echo "app: $APP"
+          rm -rf Payload out
+          mkdir -p Payload out
+          cp -R "$APP" Payload/
+          (cd Payload && zip -qry ../out/LibidoQuiz-4.0.0-unsigned.ipa LibidoQuiz.app)
+          ls -lh out
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: libidoquiz-ios-unsigned
+          path: ios/LibidoQuiz/out/*.ipa
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=ios-4.0.0
+          IPA=$(ls ios/LibidoQuiz/out/*.ipa | head -n 1)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA" --clobber
+          else
+            gh release create "$TAG" "$IPA" \
+              --title "利比多题目斩 iOS 4.0.0（未签名）" \
+              --prerelease \
+              --notes "iPhone 外壳工程由 macOS 机器自动编译。这个 IPA 没有签名，装之前要用 AltStore / Sideloadly 填自己的 Apple ID 自签，或者用 Mac 上的 Xcode 打开 ios/LibidoQuiz 选 Team 运行。不用签名的用法还是 Safari 打开 https://tjql2008.github.io/libido-review/ → 分享 → 添加到主屏幕。"
+          fi
