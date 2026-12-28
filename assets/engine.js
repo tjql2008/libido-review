@@ -1,5 +1,5 @@
 /*!
- * AI 题斩 · 学习引擎
+ * 利比多题目斩 · 学习引擎
  * 题库计划、错题记忆、打卡统计，还有数据校验。
  * 浏览器里挂在 window.ZhiyueEngine；Node 里可以 require 跑测试。
  */
@@ -16,14 +16,14 @@
   var APP_VERSION = 1;
 
   var MODULES = [
-    { id: 'basics', name: '认识 AI 与信息获取', short: 'AI 基础', desc: '定义、发展脉络、应用与三代信息获取', color: '#2F6B56' },
-    { id: 'ml', name: '机器学习与模型评估', short: '机器学习', desc: '学习范式、数据划分、过拟合与评价指标', color: '#C47A4E' },
-    { id: 'cv', name: '计算机视觉', short: '计算机视觉', desc: '图像识别、目标检测、分割与人脸识别', color: '#5D7A9E' },
-    { id: 'llm', name: '自然语言与大模型', short: '大模型', desc: '语言模型、提示词、对话理解与局限', color: '#906882' },
-    { id: 'aigc', name: '生成式 AI 与 AIGC', short: '生成式 AI', desc: '文生图、文生视频、语音合成与创作工具', color: '#B38B33' },
-    { id: 'agent', name: 'AI Agent 与自动化', short: 'Agent', desc: '感知规划、记忆、工具调用与多智能体', color: '#3F7C8C' },
-    { id: 'safety', name: '偏见、隐私与安全', short: '安全素养', desc: '算法偏见、隐私保护、费用陷阱与防诈骗', color: '#B15C4A' },
-    { id: 'future', name: '行业应用与未来发展', short: '行业未来', desc: '行业落地、岗位变化与个人能力', color: '#66754A' }
+    { id: 'basics', name: '认识 AI 与信息获取', short: 'AI 基础', desc: '定义、发展脉络、应用与三代信息获取', color: '#3D6FD6' },
+    { id: 'ml', name: '机器学习与模型评估', short: '机器学习', desc: '学习范式、数据划分、过拟合与评价指标', color: '#6B5BD2' },
+    { id: 'cv', name: '计算机视觉', short: '计算机视觉', desc: '图像识别、目标检测、分割与人脸识别', color: '#2F8F9D' },
+    { id: 'llm', name: '自然语言与大模型', short: '大模型', desc: '语言模型、提示词、对话理解与局限', color: '#8A5CC9' },
+    { id: 'aigc', name: '生成式 AI 与 AIGC', short: '生成式 AI', desc: '文生图、文生视频、语音合成与创作工具', color: '#B08A2E' },
+    { id: 'agent', name: 'AI Agent 与自动化', short: 'Agent', desc: '感知规划、记忆、工具调用与多智能体', color: '#2E8B6B' },
+    { id: 'safety', name: '偏见、隐私与安全', short: '安全素养', desc: '算法偏见、隐私保护、费用陷阱与防诈骗', color: '#C0506A' },
+    { id: 'future', name: '行业应用与未来发展', short: '行业未来', desc: '行业落地、岗位变化与个人能力', color: '#5C6B8A' }
   ];
 
   var MODULE_MAP = {};

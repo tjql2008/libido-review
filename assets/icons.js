@@ -1,4 +1,4 @@
-/* AI 题斩 · 线性图标集（内联 SVG，无外部依赖） */
+/* 利比多题目斩 · 线性图标集（内联 SVG，无外部依赖） */
 (function () {
   'use strict';
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';

@@ -1,38 +1,40 @@
-/* AI 题斩 · 样式
+/* 利比多题目斩 · 样式
    按 Apple Design Skill 的 web tokens 写：系统字体与动态字阶、语义色、系统浅色/深色、
-   44px 点击区、克制的层级。窄屏用底部标签栏，900px 以上换成侧边栏。橙色是品牌色。 */
+   44px 点击区、克制的层级。窄屏用底部标签栏，900px 以上换成侧边栏。
+   深蓝黑是内容层的颜色，亮蓝只用在主操作和状态上；玻璃只给浮在内容之上的功能层。 */
 
 :root {
-  --bg: #F2F2F7;
+  --bg: #EDF1F7;
   --bg-elev: #FFFFFF;
   --card: #FFFFFF;
-  --card-2: #F2F2F7;
-  --text: #1D1D1F;
-  --text-2: #636366;
-  --text-3: #6E6E73;
-  --line: rgba(60, 60, 67, 0.16);
-  --line-strong: rgba(60, 60, 67, 0.29);
-  --fill: rgba(120, 120, 128, 0.12);
-  --fill-2: rgba(120, 120, 128, 0.20);
-  --brand: #C2410C;
-  --brand-2: #EA580C;
-  --brand-soft: #FFF1E6;
-  --brand-ink: #9A3412;
+  --card-2: #F2F5FA;
+  --text: #0B1220;
+  --text-2: #55617A;
+  --text-3: #5F6B7E;
+  --line: rgba(15, 23, 42, 0.12);
+  --line-strong: rgba(15, 23, 42, 0.22);
+  --fill: rgba(15, 23, 42, 0.06);
+  --fill-2: rgba(15, 23, 42, 0.10);
+  --brand: #0B57D0;
+  --brand-2: #2E6FE0;
+  --brand-soft: #E8F0FE;
+  --brand-ink: #0B4BC4;
   --on-brand: #FFFFFF;
-  --ok: #1B7F3B;
-  --ok-soft: #E6F6EB;
-  --bad: #C62828;
+  --ok: #166534;
+  --ok-soft: #E7F6EC;
+  --bad: #B42318;
   --bad-soft: #FDECEC;
-  --danger-bg: #B91C1C;
-  --hero-1: #C2410C;
-  --hero-2: #9A3412;
+  --danger-bg: #B42318;
+  --hero-1: #0F2E66;
+  --hero-2: #07152E;
   --hero-ink: #FFFFFF;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --tab-bg: rgba(255, 255, 255, 0.58);
-  --tab-border: rgba(255, 255, 255, 0.62);
-  --tab-highlight: rgba(255, 255, 255, 0.72);
-  --glass: rgba(242, 242, 247, 0.74);
-  --glass-border: rgba(255, 255, 255, 0.6);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --tab-bg: rgba(255, 255, 255, 0.55);
+  --tab-border: rgba(255, 255, 255, 0.70);
+  --tab-highlight: rgba(255, 255, 255, 0.80);
+  --glass: rgba(237, 241, 247, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.70);
+  --glow: rgba(46, 111, 224, 0.10);
   --radius: 22px;
   --radius-sm: 14px;
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -43,36 +45,37 @@
 }
 
 [data-theme="dark"] {
-  --bg: #000000;
-  --bg-elev: #1C1C1E;
-  --card: #1C1C1E;
-  --card-2: #2C2C2E;
-  --text: #F5F5F7;
-  --text-2: #A1A1A6;
-  --text-3: #8E8E93;
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(84, 84, 88, 0.6);
-  --fill: rgba(120, 120, 128, 0.36);
-  --fill-2: rgba(120, 120, 128, 0.40);
-  --brand: #FF9A5C;
-  --brand-2: #FFB07A;
-  --brand-soft: #3A1D0E;
-  --brand-ink: #FFC4A3;
-  --on-brand: #1A0D04;
+  --bg: #03060C;
+  --bg-elev: #0E1622;
+  --card: #0E1622;
+  --card-2: #141E2E;
+  --text: #F3F6FB;
+  --text-2: #9BA8BD;
+  --text-3: #7C8AA0;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.20);
+  --fill: rgba(255, 255, 255, 0.07);
+  --fill-2: rgba(255, 255, 255, 0.12);
+  --brand: #5AA9FF;
+  --brand-2: #8CC5FF;
+  --brand-soft: #13253C;
+  --brand-ink: #A9D2FF;
+  --on-brand: #05101F;
   --ok: #4ADE80;
   --ok-soft: #12301E;
-  --bad: #FF7B7B;
+  --bad: #FF8A8A;
   --bad-soft: #3A1414;
-  --danger-bg: #B91C1C;
-  --hero-1: #7C2D12;
-  --hero-2: #431407;
+  --danger-bg: #B42318;
+  --hero-1: #0E2B60;
+  --hero-2: #040B18;
   --hero-ink: #FFFFFF;
   --shadow: none;
-  --tab-bg: rgba(30, 30, 32, 0.58);
-  --tab-border: rgba(255, 255, 255, 0.12);
+  --tab-bg: rgba(14, 20, 30, 0.55);
+  --tab-border: rgba(255, 255, 255, 0.14);
   --tab-highlight: rgba(255, 255, 255, 0.12);
-  --glass: rgba(10, 10, 12, 0.74);
+  --glass: rgba(8, 12, 20, 0.62);
   --glass-border: rgba(255, 255, 255, 0.12);
+  --glow: rgba(90, 169, 255, 0.16);
   color-scheme: dark;
 }
 
@@ -430,7 +433,7 @@ body.in-session .topbar, body.in-session .tabbar, body.in-session .sidebar { dis
 }
 
 .start-card:active { transform: scale(0.97); }
-.start-card.primary { background: linear-gradient(155deg, var(--hero-1), var(--hero-2)); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(154, 52, 18, 0.16); }
+.start-card.primary { background: linear-gradient(155deg, var(--hero-1), var(--hero-2)); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(11, 87, 208, 0.18); }
 .sc-icon { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-ink); margin-bottom: 6px; }
 .start-card.primary .sc-icon { background: rgba(255, 255, 255, 0.18); color: #fff; }
 .sc-icon [data-icon] { width: 20px; height: 20px; }
@@ -553,14 +556,14 @@ body.in-session .topbar, body.in-session .tabbar, body.in-session .sidebar { dis
 
 .heat-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 4px; overflow-x: auto; padding-bottom: 2px; }
 .heat-cell { width: 14px; height: 14px; border-radius: 4px; background: var(--fill); }
-.heat-cell.l1 { background: #FBD3B4; }
-.heat-cell.l2 { background: #FDBA74; }
-.heat-cell.l3 { background: #F97316; }
-.heat-cell.l4 { background: #C2410C; }
-[data-theme="dark"] .heat-cell.l1 { background: #4A2410; }
-[data-theme="dark"] .heat-cell.l2 { background: #7C3A12; }
-[data-theme="dark"] .heat-cell.l3 { background: #C2410C; }
-[data-theme="dark"] .heat-cell.l4 { background: #FF9A5C; }
+.heat-cell.l1 { background: #BFD8FF; }
+.heat-cell.l2 { background: #7FB0FF; }
+.heat-cell.l3 { background: #2E6FE0; }
+.heat-cell.l4 { background: #0B4BC4; }
+[data-theme="dark"] .heat-cell.l1 { background: #10233F; }
+[data-theme="dark"] .heat-cell.l2 { background: #1C3F6E; }
+[data-theme="dark"] .heat-cell.l3 { background: #2E6FE0; }
+[data-theme="dark"] .heat-cell.l4 { background: #8CC5FF; }
 .heat-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 8px; font-size: 0.7188rem; color: var(--text-2); }
 .heat-legend .heat-cell { width: 11px; height: 11px; }
 
@@ -698,7 +701,7 @@ body.in-session .topbar, body.in-session .tabbar, body.in-session .sidebar { dis
   padding: 24px 20px 20px;
   color: var(--hero-ink);
   background: linear-gradient(155deg, var(--hero-1) 0%, var(--hero-2) 100%);
-  box-shadow: 0 8px 20px rgba(154, 52, 18, 0.16);
+  box-shadow: 0 8px 20px rgba(11, 87, 208, 0.18);
 }
 .checkin-hero::before { content: ""; position: absolute; right: -64px; top: -72px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255, 255, 255, 0.11); }
 .checkin-hero::after { content: ""; position: absolute; left: -50px; bottom: -90px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); }
@@ -709,10 +712,10 @@ body.in-session .topbar, body.in-session .tabbar, body.in-session .sidebar { dis
 .ck-stats { position: relative; display: flex; gap: 20px; margin-top: 8px; font-size: 0.8438rem; color: rgba(255, 255, 255, 0.95); }
 .ck-stats b { font-weight: 700; font-size: 0.9375rem; }
 .ck-actions { position: relative; display: flex; gap: 10px; margin-top: 18px; }
-.btn-onhero { flex: 1.3; min-height: 50px; border-radius: 14px; background: #fff; color: #9A3412; font-weight: 600; font-size: 1.0625rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.12s ease; }
+.btn-onhero { flex: 1.3; min-height: 50px; border-radius: 14px; background: #fff; color: #0B2A5B; font-weight: 600; font-size: 1.0625rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.12s ease; }
 .btn-onhero:active { transform: scale(0.97); }
 .btn-onhero [data-icon] { width: 19px; height: 19px; }
-.btn-onhero.done { background: #fff; color: #9A3412; box-shadow: none; cursor: default; }
+.btn-onhero.done { background: #fff; color: #0B2A5B; box-shadow: none; cursor: default; }
 .btn-onhero-outline { flex: 1; min-height: 50px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); font-weight: 600; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .btn-onhero-outline [data-icon] { width: 18px; height: 18px; }
 .ck-note { font-size: 0.7812rem; color: var(--text-2); text-align: center; padding: 0 8px; line-height: 1.55; }
@@ -735,7 +738,7 @@ body.in-session .topbar, body.in-session .tabbar, body.in-session .sidebar { dis
 .cal-day.today { box-shadow: inset 0 0 0 1.6px var(--brand-2); font-weight: 700; }
 .cal-day.practiced { background: var(--brand-soft); color: var(--brand-ink); }
 .cal-day.checked { background: var(--brand); color: var(--on-brand); font-weight: 700; box-shadow: none; }
-[data-theme="dark"] .cal-day.checked { color: #1A0D04; }
+[data-theme="dark"] .cal-day.checked { color: #05101F; }
 .cal-day.checked.today { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--brand-2); }
 .cal-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 12px; font-size: 0.75rem; color: var(--text-2); }
 .cal-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; background: var(--fill); }
@@ -874,13 +877,13 @@ body.in-session .toast { bottom: calc(28px + var(--safe-b)); }
    3.0 交互层：跟手一点的反馈，克制一点的玻璃
    ================================================================ */
 :root {
-  --sheet-bg: rgba(255, 255, 255, 0.82);
+  --sheet-bg: rgba(255, 255, 255, 0.78);
   --toast-bg: rgba(255, 255, 255, 0.72);
-  --toast-fg: #1C1C1E;
+  --toast-fg: #0B1220;
 }
 [data-theme="dark"] {
-  --sheet-bg: rgba(28, 28, 30, 0.82);
-  --toast-bg: rgba(44, 44, 46, 0.72);
+  --sheet-bg: rgba(12, 18, 28, 0.80);
+  --toast-bg: rgba(24, 32, 46, 0.72);
   --toast-fg: #FFFFFF;
 }
 button { touch-action: manipulation; }
@@ -977,8 +980,8 @@ button { touch-action: manipulation; }
 .option:active { transform: scale(0.985); }
 .btn { transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
 .btn:active { transform: scale(0.965); opacity: 0.9; }
-.btn-primary { box-shadow: 0 6px 18px -6px rgba(194, 65, 12, 0.55); }
-.btn-primary:active { box-shadow: 0 2px 8px -4px rgba(194, 65, 12, 0.5); }
+.btn-primary { box-shadow: 0 6px 18px -6px rgba(11, 87, 208, 0.40); }
+.btn-primary:active { box-shadow: 0 2px 8px -4px rgba(11, 87, 208, 0.35); }
 
 /* 题目列表：往左滑露出一颗“练这题” */
 .q-row { position: relative; display: block; overflow: hidden; padding: 0; border-bottom: 0; }
@@ -1122,4 +1125,125 @@ button { touch-action: manipulation; }
   .topbar { border-bottom-color: var(--line); }
   .btn-primary { box-shadow: none; }
   .swipe-front { border-bottom: 0.5px solid var(--line); }
+}
+
+/* ================================================================
+   4.0 蓝黑与玻璃
+   内容层是深蓝黑和实色卡片；玻璃只给浮在内容上面的顶栏、底栏、侧栏、弹层和轻提示。
+   ================================================================ */
+::selection { background: var(--brand); color: var(--on-brand); }
+
+body {
+  background:
+    radial-gradient(1100px 520px at 88% -12%, var(--glow), transparent 70%),
+    radial-gradient(820px 460px at -12% 34%, var(--glow), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* 顶栏滚起来才浮出玻璃，停着的时候不跟内容抢 */
+.topbar.scrolled {
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(26px);
+  backdrop-filter: saturate(180%) blur(26px);
+  border-bottom-color: var(--line);
+  box-shadow: inset 0 1px 0 var(--glass-border), 0 10px 30px -18px rgba(3, 6, 12, 0.35);
+}
+
+/* 底部胶囊：蓝黑底上的毛玻璃 */
+.tabbar {
+  background: var(--tab-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  backdrop-filter: saturate(180%) blur(28px);
+  border: 0.5px solid var(--tab-border);
+  box-shadow: 0 10px 32px -12px rgba(3, 6, 12, 0.35), inset 0 1px 0 var(--tab-highlight);
+}
+.tab.active::before { background: var(--brand-soft); }
+
+/* 大屏侧栏：整块玻璃，条目是实打实的 44px */
+.sidebar {
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  backdrop-filter: saturate(180%) blur(28px);
+  border-right: 0.5px solid var(--line);
+  box-shadow: inset -1px 0 0 var(--glass-border);
+}
+
+/* 首页「今天」卡：深蓝墨卡，圆环是最先看到的进度。白字在这块底色上对比度 13 以上。 */
+.today-card {
+  background:
+    radial-gradient(260px 200px at 92% 4%, rgba(90, 169, 255, 0.42), transparent 70%),
+    radial-gradient(300px 220px at 0% 100%, rgba(46, 111, 224, 0.35), transparent 72%),
+    linear-gradient(155deg, #0F2E66 0%, #07152E 62%, #040B18 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px -18px rgba(7, 21, 46, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+[data-theme="dark"] .today-card {
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.90), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.today-card .today-title { color: #FFFFFF; }
+.today-card .today-meta { color: rgba(255, 255, 255, 0.84); }
+.today-card .ring-track { stroke: rgba(255, 255, 255, 0.20); }
+.today-card .ring-fill { stroke: #7DB8FF; filter: drop-shadow(0 0 8px rgba(90, 169, 255, 0.55)); }
+.today-card .ring-num { color: #FFFFFF; }
+.today-card .ring-num i { color: rgba(255, 255, 255, 0.78); }
+.today-card .ring-sub { color: rgba(255, 255, 255, 0.78); }
+.today-card .chip.brand { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.today-card .chip.bad { background: rgba(255, 138, 138, 0.20); color: #FFC9C9; }
+.today-card .chip.ok { background: rgba(74, 222, 128, 0.20); color: #B7F7CF; }
+.today-card .btn-primary { background: #FFFFFF; color: #0B2A5B; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.60); }
+.today-card .btn-primary:active { box-shadow: 0 3px 10px -6px rgba(0, 0, 0, 0.55); }
+.today-card .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+
+/* 深蓝墨卡：打卡页、刷题页的主卡。白字、亮蓝光晕、顶部一道玻璃高光 */
+.checkin-hero,
+.start-card.primary {
+  background:
+    radial-gradient(240px 180px at 90% 6%, rgba(90, 169, 255, 0.40), transparent 70%),
+    radial-gradient(260px 220px at 6% 100%, rgba(46, 111, 224, 0.30), transparent 72%),
+    linear-gradient(155deg, var(--hero-1), var(--hero-2));
+  color: var(--hero-ink);
+  box-shadow: 0 18px 40px -18px rgba(7, 21, 46, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+[data-theme="dark"] .checkin-hero,
+[data-theme="dark"] .start-card.primary {
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.90), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.checkin-hero::before,
+.checkin-hero::after { background: rgba(255, 255, 255, 0.10); }
+
+/* 弹层和轻提示：蓝黑玻璃，边缘有一道高光 */
+.sheet {
+  background: var(--sheet-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  backdrop-filter: saturate(180%) blur(30px);
+  border-color: var(--glass-border);
+  box-shadow: 0 -12px 48px rgba(3, 6, 12, 0.34), inset 0 1px 0 var(--glass-border);
+}
+.sheet-handle { background: var(--line-strong); }
+.sheet-backdrop { background: rgba(3, 6, 12, 0.42); }
+.toast {
+  background: var(--toast-bg);
+  color: var(--toast-fg);
+  -webkit-backdrop-filter: saturate(180%) blur(26px);
+  backdrop-filter: saturate(180%) blur(26px);
+  border-color: var(--glass-border);
+  box-shadow: 0 14px 36px rgba(3, 6, 12, 0.36), inset 0 1px 0 var(--glass-border);
+}
+
+/* 进度、分段、滑出来的按钮：都用同一个蓝 */
+.quiz-progress-fill { background: linear-gradient(90deg, var(--brand-2), var(--brand)); }
+.cal-day.checked { background: var(--brand); color: var(--on-brand); }
+.swipe-actions { background: var(--brand); }
+.swipe-act { color: var(--on-brand); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .sidebar { background: var(--bg-elev); }
+  .tabbar { background: var(--bg-elev); }
+  .toast { background: var(--card); color: var(--text); }
+}
+@media (prefers-contrast: more) {
+  .tabbar, .sidebar { border-color: var(--line-strong); }
+  .checkin-hero, .start-card.primary { box-shadow: none; }
 }

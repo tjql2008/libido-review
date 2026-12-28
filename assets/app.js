@@ -1,4 +1,4 @@
-/* AI 题斩 · 应用逻辑
+/* 利比多题目斩 · 应用逻辑
    数据、引擎、图标都由前面的脚本挂到 window 上，这里负责页面和交互。 */
 (function () {
   'use strict';
@@ -13,9 +13,9 @@
   QUESTIONS.forEach(function (q) { QMAP[String(q.id)] = q; });
 
   var LETTERS = ['A', 'B', 'C', 'D'];
-  var BRAND = 'AI 题斩';
+  var BRAND = '利比多题目斩';
   var STORAGE_KEY = (E && E.STORAGE_KEY) || 'zhiyue.state.v1';
-  var APP_VERSION = '3.0.0';
+  var APP_VERSION = '4.0.0';
   var RING_C = 276.46;
   var RESULT_RING_C = 389.56;
   var toastTimer = null;
@@ -99,12 +99,12 @@
     var eff = effectiveTheme();
     document.documentElement.setAttribute('data-theme', eff);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', eff === 'dark' ? '#000000' : '#F2F2F7');
+    if (meta) meta.setAttribute('content', eff === 'dark' ? '#03060C' : '#EDF1F7');
   }
 
   /* ---------- 数据小助手 ---------- */
 
-  function moduleOf(q) { return MODULE_MAP[q && q.module] || { name: '其他', short: '其他', color: '#C2410C' }; }
+  function moduleOf(q) { return MODULE_MAP[q && q.module] || { name: '其他', short: '其他', color: '#3D6FD6' }; }
   function moduleName(id) { var m = MODULE_MAP[id]; return m ? m.name : '其他'; }
   function statusText(s) { return { unseen: '还没做', done: '做过', wrong: '做错过', mastered: '记住了' }[s] || '还没做'; }
   function allStats() { return E.getStats(state, QUESTIONS, new Date()); }
@@ -362,7 +362,7 @@
     var dailyCount = left > 0 ? left : goal;
     var chapters = mods.map(function (m) {
       return '<button type="button" class="chapter-row" data-action="open-count" data-mode="module" data-module="' + esc(m.id) + '" data-title="' + esc(m.name) + '">' +
-        '<span class="ch-dot" style="background:' + esc(m.color || '#C2410C') + '"></span>' +
+        '<span class="ch-dot" style="background:' + esc(m.color || '#3D6FD6') + '"></span>' +
         '<span class="ch-main"><span class="ch-name">' + esc(m.name) + '</span><span class="ch-count">' + m.total + ' 道，做过 ' + m.attempted + ' 道</span>' +
         '<span class="ch-bar"><span class="ch-bar-fill" style="width:' + pct(m.coverage) + '%"></span></span></span>' +
         '<span class="ch-go" data-icon="chevron-right"></span></button>';
@@ -698,10 +698,11 @@
     var ck = E.getCheckinStats(state, now);
     var daily = E.getDaily(state, now);
     var grd = g.createLinearGradient(0, 0, 1080, 1440);
-    grd.addColorStop(0, '#EA580C'); grd.addColorStop(1, '#9A3412');
+    grd.addColorStop(0, '#1B4FA8'); grd.addColorStop(0.55, '#0B2450'); grd.addColorStop(1, '#040B18');
     g.fillStyle = grd; g.fillRect(0, 0, 1080, 1440);
-    g.fillStyle = 'rgba(255,255,255,0.10)';
+    g.fillStyle = 'rgba(90,169,255,0.22)';
     g.beginPath(); g.arc(980, 160, 260, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.06)';
     g.beginPath(); g.arc(60, 1280, 300, 0, Math.PI * 2); g.fill();
     var font = '-apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
     roundRectPath(g, 88, 100, 104, 104, 28);
@@ -721,12 +722,12 @@
     g.fillText('最长连打 ' + ck.best + ' 天   一共打了 ' + ck.total + ' 天', 88, 780);
     g.fillText((now.getMonth() + 1) + '月' + now.getDate() + '日，今天做了 ' + daily.count + ' 题', 88, 850);
     roundRectPath(g, 70, 1000, 940, 310, 44);
-    g.fillStyle = 'rgba(255,255,255,0.96)'; g.fill();
-    g.fillStyle = '#9A3412'; g.font = '800 44px ' + font;
+    g.fillStyle = '#F7FAFF'; g.fill();
+    g.fillStyle = '#0B4BC4'; g.font = '800 44px ' + font;
     g.fillText('做错的题，第二天会再出现。', 118, 1054);
-    g.fillStyle = '#57534E'; g.font = '500 34px ' + font;
+    g.fillStyle = '#55617A'; g.font = '500 34px ' + font;
     g.fillText('连着答对 2 次，这题就不再出现。', 118, 1130);
-    g.fillStyle = '#A8A29E'; g.font = '600 28px ' + font;
+    g.fillStyle = '#5F6B7E'; g.font = '600 28px ' + font;
     g.fillText(BRAND + '，手机上刷 AI 通识题', 118, 1218);
     return c;
   }
@@ -744,7 +745,7 @@
   function shareCheckin() {
     var c = buildShareCanvas();
     if (!c) { toast('这张图没画出来，换台手机试试'); return; }
-    var name = 'AI题斩-打卡-' + dateKey(new Date()) + '.png';
+    var name = '利比多题目斩-打卡-' + dateKey(new Date()) + '.png';
     c.toBlob(function (blob) {
       if (!blob) { toast('这张图没画出来'); return; }
       var file = null;
@@ -1037,7 +1038,7 @@
 
   function exportData() {
     var payload = { app: 'zhiyue', version: 1, exportedAt: new Date().toISOString(), state: state };
-    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'AI题斩-学习进度-' + dateKey(new Date()) + '.json');
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), '利比多题目斩-学习进度-' + dateKey(new Date()) + '.json');
     toast('进度文件存好了');
   }
   function exportWrongNote() {
@@ -1053,7 +1054,7 @@
       if (q.tip) lines.push('   记住一句：' + q.tip);
       lines.push('');
     });
-    downloadBlob(new Blob([lines.join('\r\n')], { type: 'text/plain;charset=utf-8' }), 'AI题斩-错题本-' + dateKey(new Date()) + '.txt');
+    downloadBlob(new Blob([lines.join('\r\n')], { type: 'text/plain;charset=utf-8' }), '利比多题目斩-错题本-' + dateKey(new Date()) + '.txt');
     toast('错题本存好了');
   }
   function handleImportFile(file) {

@@ -1,17 +1,17 @@
 {
   "id": "./",
-  "name": "AI 题斩",
-  "short_name": "AI 题斩",
+  "name": "利比多题目斩",
+  "short_name": "利比多题目斩",
   "description": "400 道 AI 通识选择题。做错的题，第二天再刷一遍。",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./index.html#/home",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "background_color": "#F2F2F7",
-  "theme_color": "#F2F2F7",
+  "background_color": "#EDF1F7",
+  "theme_color": "#EDF1F7",
   "categories": ["education", "productivity"],
   "icons": [
     {
